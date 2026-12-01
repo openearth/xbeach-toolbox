@@ -703,7 +703,8 @@ def Guza_split_waves(t, zsi, umi, zb, boundopt='free', quietopt=False):
             boundin = boundout = np.abs(ff) >= fac * fp
         
         # Find the velocity for all Fourier components
-        cin = cout = np.zeros_like(ff)
+        cin =  np.zeros_like(ff)
+        cout = np.zeros_like(ff)
         cin[freein] = c[freein]
         cout[freeout] = c[freeout]
         cout[boundout] = cgp
@@ -723,7 +724,7 @@ def Guza_split_waves(t, zsi, umi, zb, boundopt='free', quietopt=False):
         set[-mm+1:] = 1
 
         ein = np.real(ifft(set * ((Z * cout + U * h) / (cin + cout))))
-        eout = np.real(ifft(set * ((Z * cout - U * h) / (cin + cout))))
+        eout = np.real(ifft(set * ((Z * cin - U * h) / (cin + cout))))
         zsin = ein + zsm
         zsout = eout + zsm
         uin = np.real(ifft(set * (np.sqrt(1. / h**2) * cin * fft(ein)))) + umm
